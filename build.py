@@ -6,7 +6,7 @@ import html
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EMAIL = "toddjmorgan@gmail.com"
+EMAIL = "support@palegreenpants.com"
 UPDATED = "December 7, 2026"
 CHURCH = "Any mistakes in this app are mine, the developer's, and do not reflect on the Catholic Church."
 
