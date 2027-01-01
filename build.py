@@ -59,6 +59,26 @@ APPS = [
              "If you make a backup, the app saves it as a file wherever you choose, such as Files or iCloud Drive. "
              "It goes nowhere else.",
          ]),
+    dict(slug="classic-audio-books", name="Classic Audio Books",
+         tagline="Over 20,000 free audiobooks read by LibriVox volunteers, with recommendations, downloads, bookmarks, a sleep timer and playback speed.",
+         saved="your library, listening history, bookmarks, downloads and settings",
+         catholic=False, report=True, updated="December 31, 2026",
+         report_help="Something wrong? In the app, open the <strong>Me</strong> tab and tap <strong>Report an Error</strong>.",
+         report_privacy=("If you tap <strong>Report an Error</strong>, the app opens an email to me in your own email app. Before you "
+                         "send it you can see everything it contains: your message, the app version, your system version, and the "
+                         "book you were looking at, if any. I use these emails only to fix mistakes and reply to you."),
+         children="The app collects no information from anyone, including children. The catalog is a general library of older "
+                  "books, and some are written for adults.",
+         services=[
+             "Searches, book details, covers and audio come from the Internet Archive (archive.org). It receives what you search "
+             "for, which books you open, play or download, and your device's IP address, under the "
+             "<a href=\"https://archive.org/about/terms.php\">Internet Archive's terms and privacy policy</a>.",
+             "Recommendations are chosen on your device. To find books to choose from, the app searches archive.org for the "
+             "authors, subjects and genres you like. Your listening history itself is not sent.",
+             "Narrators, genres and links to the text come from librivox.org, which receives the title of the book you open and "
+             "your device's IP address.",
+             "Links to LibriVox, the Internet Archive and book texts open in your browser.",
+         ]),
     dict(slug="st-susanna", name="St. Susanna",
          tagline="The St. Susanna parish website, stsusanna.org, in tabs for your phone: Home, Mass Times, Bulletin, Events and Livestream.",
          saved="nothing beyond what your browser would keep for the website",
@@ -139,7 +159,7 @@ def home():
 
 def support(a):
     church = f'<p class="note">{CHURCH}</p>' if a["catholic"] else ""
-    report = ("<p>Found a mistake in the text? In the app, tap <strong>Report an error</strong> on the screen where you "
+    report = f'<p>{a["report_help"]}</p>' if a.get("report_help") else ("<p>Found a mistake in the text? In the app, tap <strong>Report an error</strong> on the screen where you "
               "saw it, or the one in the app's Settings. That way I know exactly where to look.</p>"
               if a["report"] else "")
     sources = ("<p>To see where each text in the app comes from, open <strong>Where the content comes from</strong> in "
@@ -158,9 +178,9 @@ def support(a):
 
 def privacy(a):
     services = "\n".join(f"<li>{s}</li>" for s in a["services"])
-    report = f"<h2>Error reports</h2>\n<p>{REPORT}</p>" if a["report"] else ""
+    report = f"<h2>Error reports</h2>\n<p>{a.get('report_privacy', REPORT)}</p>" if a["report"] else ""
     body = f"""<h1>{a["name"]}: Privacy Policy</h1>
-<p class="muted">Last updated {UPDATED}</p>
+<p class="muted">Last updated {a.get("updated", UPDATED)}</p>
 <p class="note"><strong>In short:</strong> {a["name"]} does not collect, store or share any personal information. There are no accounts, no ads, no analytics and no tracking.</p>
 <h2>What stays on your device</h2>
 <p>{ON_DEVICE.format(saved=a["saved"])}</p>
@@ -171,7 +191,7 @@ def privacy(a):
 <p>These services are not run by me, and I receive nothing from them.</p>
 {report}
 <h2>Children</h2>
-<p>The app is suitable for all ages and collects no information from anyone, including children.</p>
+<p>{a.get("children", "The app is suitable for all ages and collects no information from anyone, including children.")}</p>
 <h2>Changes</h2>
 <p>If this policy changes, the new version will be posted on this page with a new date.</p>
 <h2>Contact</h2>
